@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Issue report</title>
+  <style>
+    body {
+      background-color: #141729;
+      color: #26DE81;
+      font-family: "DejaVu Sans Mono", "Liberation Mono", "Ubuntu Mono", "Noto Sans Mono", "Courier New", monospace;
+      font-size: 13px;
+    }
+    .orange-text {
+    color: #ff8c00
+    }
+    h1 {
+    margin-bottom: 6px;
+    }
+    h2 {
+    margin-bottom: 6px;
+    }
+    p {
+      font-size: 18px;
+      margin-top: 0;
+      margin-block: 6px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Summary:</h2>
+  <p>Broken terminal output after termination far2l.</p>
+  <h2>Description:</h2>
+  <p>The terminal output in the first tab is broken after killing the far2l process in the second tab.</p>
+  <h2>Severity:</h2>
+  <p>Major.</p>
+  <h2>Priority:</h2>
+  <p>Low.</p>
+  <h2>Probable cause:</h2>
+  <p>Incomplete feature requirements.</p>
+  <h2>Setup steps:</h2>
+  <p>1. Run a docker container or vagrant box with Debian 13 (hereinafter: test environment).</p>
+  <p>2. Connect as the root user to the test environment via SSH in the first terminal tab.</p>
+  <p>3. Connect as the root user to the test environment via SSH in the second terminal tab.</p>
+  <p>4. <b>First tab</b>: install far2l: <span class="orange-text">apt update && apt install far2l</span>.</p>
+  <h2>Steps to reproduce:</h2>
+  <p>1. <b>First tab</b>: run far2l: <span class="orange-text">far2l</span>.</p>
+  <p>2. Switch to the second tab.</p>
+  <p>3. <b>Second tab</b>: find the PID of the far2l process: <span class="orange-text">ps aux | grep far2l | grep -v grep</span>.</p>
+  <p>4. <b>Second tab</b>: kill the far2l process: <span class="orange-text">kill {PID}</span>.</p>
+  <p>5. Switch to the first tab.</p>
+  <p>6. Move the mouse pointer.</p>
+  <h2>Actual result:</h2>
+  <p> The terminal is being filled with codes while moving the mouse pointer.</p>
+  <h2>Expected result:</h2>
+  <p> The terminal prompt is displayed; no codes are displayed while moving the pointer.</p>
+  <h2>Screen recording:</h2>
+  <video width="640" controls style="max-width: 100%;">
+  <source src="https://github.com/89029728081dm/qa/raw/refs/heads/main/issue-report/2026-12-28-17-21-27.mp4" type="video/mp4">
+  It looks like your web-browser doesn't support this video format.
+  </video>
+</body>
+</html>
